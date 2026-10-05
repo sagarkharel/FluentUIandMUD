@@ -22,7 +22,7 @@
                    Title="Job Postings"
                        IconRest="@(new FluentUIIcons.Regular.Size20.NotePin().WithColor(FluentUIColor.Error))"
                    IconActive="@(new FluentUIIcons.Filled.Size20.NotePin().WithColor(FluentUIColor.Success))">
-    <FluentNavItem>Openings</FluentNavItem>
+    <FluentNavItem Title="Openings">Openings</FluentNavItem>
     <FluentNavItem OnClick='@(async (MouseEventArgs _) => await DialogService.ShowInfoAsync("Submissions selected"))'>
         Submissions
     </FluentNavItem>

@@ -1,0 +1,26 @@
+﻿  <FluentLayoutItem Area="LayoutArea.Header">
+     
+  <FluentLayoutHamburger  Visible="true"/>
+         MicrosoftFluentUIAspNetCoreTemplates
+
+         <FluentStack HorizontalAlignment="Microsoft.FluentUI.AspNetCore.Components.HorizontalAlignment.Right">
+
+
+<FluentTextInput Placeholder="Search"
+                 Spellcheck="false"
+                 ReadOnly="Running"
+                 @bind-Value=""
+                 ChangeAfterKeyPress="@([KeyPress.For(KeyCode.Enter)])"
+                 OnChangeAfterKeyPress="">
+    <StartTemplate>
+        <FluentIcon Value="@(new FluentUIIcons.Regular.Size16.Search())" Color="FluentUIColor.Primary" />
+    </StartTemplate>
+</FluentTextInput>
+   
+<AvatarFluentUI />
+<LightDarkThemesFluentUI  />
+    
+
+</FluentStack>
+   
+    </FluentLayoutItem>

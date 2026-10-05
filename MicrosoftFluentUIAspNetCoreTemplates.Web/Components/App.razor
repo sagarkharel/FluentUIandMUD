@@ -18,7 +18,7 @@
 
 
 
-
+    <link href="_content/Microsoft.FluentUI.AspNetCore.Components/css/reboot.css" rel="stylesheet" />
 
 
 
@@ -76,8 +76,23 @@
 
 </head>
 
-<body>
+<body >
+
+ <div class="status-bar-safe-area"></div>
+
+
+
+
+
+
+
     <Routes @rendermode="InteractiveWebAssembly" />
+
+
+
+
+    
+
     <script src="@Assets["_framework/blazor.web.js"]"></script>
 
 @*     Next, add the MudBlazor js file next to the default Blazor script at the end: *@ 
