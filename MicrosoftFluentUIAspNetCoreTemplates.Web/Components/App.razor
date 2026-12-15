@@ -18,7 +18,7 @@
 
 
 
-    <link href="_content/Microsoft.FluentUI.AspNetCore.Components/css/reboot.css" rel="stylesheet" />
+    @* <link href="_content/Microsoft.FluentUI.AspNetCore.Components/css/reboot.css" rel="stylesheet" /> *@
 
 
 
@@ -33,7 +33,7 @@
 
 
 
-        <!--@*Mudblazor CSS files*@-->
+    <!--@*Mudblazor CSS files*@-->
     <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet" />
     <link href="_content/MudBlazor/MudBlazor.min.css" rel="stylesheet" />
 
@@ -45,27 +45,20 @@
     <link rel="stylesheet" href="@Assets["_content/MicrosoftFluentUIAspNetCoreTemplates.Shared/lib/bootstrap/dist/ICONS/bootstrap-icons.min.css"]" />
 
     <!--@*Foundation CSS files*@-->
-
+    <!--
     <link rel="stylesheet" href="@Assets["_content/MicrosoftFluentUIAspNetCoreTemplates.Shared/lib/Foundation/dist/css/foundation.css"]" />
-
-
+    -->
     <!--@*
     Ukit CSS and JS files are included in the head section of the HTML document.
     *@-->
-
-    <link rel="stylesheet" href="@Assets["_content/MicrosoftFluentUIAspNetCoreTemplates.Shared/lib/Ukit/dist/css/uikit.min.css"]" />
+    @*  <link rel="stylesheet" href="@Assets["_content/MicrosoftFluentUIAspNetCoreTemplates.Shared/lib/Ukit/dist/css/uikit.min.css"]" />
     <script src="@Assets["_content/MicrosoftFluentUIAspNetCoreTemplates.Shared/lib/Ukit/dist/JS/uikit.min.js"]"></script>
     <script src="@Assets["_content/MicrosoftFluentUIAspNetCoreTemplates.Shared/lib/Ukit/dist/JS/uikit-icons.min.js"]"></script>
+ *@
 
 
 
-
-    <link rel="stylesheet" href="@Assets["_content/MicrosoftFluentUIAspNetCoreTemplates.Shared/app.css"]" />
-
-    <!--@*Fluent UI web components*@
-    <script type="module" src="https://unpkg.com/@@fluentui/web-components"></script>
--->
-
+   
 
 
 
@@ -76,9 +69,9 @@
 
 </head>
 
-<body >
+<body>
 
- <div class="status-bar-safe-area"></div>
+    <div class="status-bar-safe-area"></div>
 
 
 
@@ -95,8 +88,13 @@
 
     <script src="@Assets["_framework/blazor.web.js"]"></script>
 
-@*     Next, add the MudBlazor js file next to the default Blazor script at the end: *@ 
-   <script src="_content/MudBlazor/MudBlazor.min.js"></script>
+
+
+
+
+
+    @*     Next, add the MudBlazor js file next to the default Blazor script at the end: *@ 
+    <script src="_content/MudBlazor/MudBlazor.min.js"></script>
 
 
 
@@ -116,9 +114,9 @@
 
     
     <script src="@Assets["_content/MicrosoftFluentUIAspNetCoreTemplates.Shared/lib/Foundation/dist/JS/jquery.js"]"></script>
-    <script src="@Assets["_content/MicrosoftFluentUIAspNetCoreTemplates.Shared/lib/Foundation/dist/JS/what-input.js"]"></script>
+    @*  <script src="@Assets["_content/MicrosoftFluentUIAspNetCoreTemplates.Shared/lib/Foundation/dist/JS/what-input.js"]"></script>
     <script src="@Assets["_content/MicrosoftFluentUIAspNetCoreTemplates.Shared/lib/Foundation/dist/JS/foundation.min.js"]"></script>
-
+ *@
 
 
 

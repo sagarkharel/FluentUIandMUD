@@ -1,7 +1,24 @@
-﻿<FluentNav Id="main-menu" Width="260px">
-    <FluentNavItem Href="/" Match="NavLinkMatch.All" IconRest="@(new FluentUIIcons.Regular.Size20.Home())" IconActive="@(new FluentUIIcons.Filled.Size20.Home())">Home</FluentNavItem>
-        <FluentNavItem Href="counter" IconRest="@(new FluentUIIcons.Regular.Size20.NumberSymbolSquare())" IconActive="@(new FluentUIIcons.Filled.Size20.NumberSymbolSquare())">Counter</FluentNavItem>
-        <FluentNavItem Href="weather" IconRest="@(new FluentUIIcons.Regular.Size20.WeatherPartlyCloudyDay())" IconActive="@(new FluentUIIcons.Filled.Size20.WeatherPartlyCloudyDay())">Weather</FluentNavItem>
+﻿<FluentLayoutItem Area="LayoutArea.Navigation" Style="background-color: var(--colorNeutralBackground4);">
+<FluentNav Id="main-menu" Width="260px">
+        <FluentNavItem accesskey="h" Href="/" Match="NavLinkMatch.All" IconRest="@(new FluentUIIcons.Regular.Size20.Home())" IconActive="@(new FluentUIIcons.Filled.Size20.Home())">
+            
+            Home
+            <FluentText class="invisible" Size="TextSize.Size100" Block="true">
+           ALT + H
+        </FluentText>
+        </FluentNavItem>
+        <FluentNavItem  Tooltip="Weather (ALT + X)" accesskey="x" Href="counter" IconRest="@(new FluentUIIcons.Regular.Size20.NumberSymbolSquare())" IconActive="@(new FluentUIIcons.Filled.Size20.NumberSymbolSquare())">
+            Counter
+            <FluentText class="invisible" Size="TextSize.Size100" Block="true">
+                ALT + X
+            </FluentText>
+            </FluentNavItem>
+        <FluentNavItem accesskey="w" Href="weather" IconRest="@(new FluentUIIcons.Regular.Size20.WeatherPartlyCloudyDay())" IconActive="@(new FluentUIIcons.Filled.Size20.WeatherPartlyCloudyDay())">
+            Weather
+            <FluentText class="invisible"  Size="TextSize.Size100" Block="true">
+                ALT + W
+            </FluentText>
+         </FluentNavItem>
 
 
 
@@ -30,23 +47,11 @@
     
 </FluentNavCategory>
 
-    <FluentNavCategory Title="Job Postingss"
-                       IconRest="@(new FluentUIIcons.Regular.Size20.NotePin().WithColor(FluentUIColor.Error))"
-                       IconActive="@(new FluentUIIcons.Filled.Size20.NotePin().WithColor(FluentUIColor.Success))">
-        <FluentNavItem>Openings</FluentNavItem>
-        <FluentNavItem OnClick='@(async (MouseEventArgs _) => await DialogService.ShowInfoAsync("Submissions selected"))'>
-            Submissions
-        </FluentNavItem>
-
-    
-    </FluentNavCategory>
+  
 
 
-    <!-- Divider -->
-    <FluentDivider />
-    <FluentNavItem  IconRest="@((new FluentUIIcons.Regular.Size20.People()))" IconActive="@((new FluentUIIcons.Filled.Size20.People()))">
-        Interviews
-    </FluentNavItem>
+
+
 
 
 
@@ -71,10 +76,8 @@
 
 
 
+    </FluentLayoutItem>
 
 
 
 
-
-@code {
-}

@@ -31,12 +31,13 @@
 
 
 <FluentLayout>
-  
+
+
     <HeaderFluentUI />
 
-    <FluentLayoutItem  Area="LayoutArea.Navigation" Style="background-color: var(--colorNeutralBackground4);">
+    
         <NavMenu />
-    </FluentLayoutItem>
+
 
 
 
@@ -49,17 +50,7 @@
 
 
 
-    <FluentLayoutItem Area="LayoutArea.Footer">
-        <div style="display: flex">
-            <FluentLink Href="https://www.fluentui-blazor.net" Target="LinkTarget.Blank" IconEnd="@(new FluentUIIcons.Regular.Size16.ArrowExit())">
-                Documentation and demos
-                </FluentLink>
-            <FluentSpacer />
-                <FluentLink Href="https://learn.microsoft.com/en-us/aspnet/core/blazor" Target="LinkTarget.Blank" IconEnd="@(new FluentUIIcons.Regular.Size16.ArrowExit())">
-                About Blazor
-            </FluentLink>
-        </div>
-    </FluentLayoutItem>
+          <FooterFluentUI />
 </FluentLayout>
 
 
@@ -67,9 +58,11 @@
 
 
 <div id="blazor-error-ui" data-nosnippet>
+<div id="blazor-error-ui" data-nosnippet>
     An unhandled error has occurred.
     <a href="." class="reload">Reload</a>
     <span class="dismiss">🗙</span>
+</div>
 </div>
 
 

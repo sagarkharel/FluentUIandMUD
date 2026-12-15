@@ -4,7 +4,8 @@
              xmlns:local="clr-namespace:MicrosoftFluentUIAspNetCoreTemplates"
              xmlns:shared="clr-namespace:MicrosoftFluentUIAspNetCoreTemplates.Shared;assembly=MicrosoftFluentUIAspNetCoreTemplates.Shared"
              x:Class="MicrosoftFluentUIAspNetCoreTemplates.MainPage"
-             BackgroundColor="{DynamicResource PageBackgroundColor}">
+             BackgroundColor="{DynamicResource PageBackgroundColor}"
+             SafeAreaEdges="Container">
 
     <BlazorWebView x:Name="blazorWebView" HostPage="wwwroot/index.html">
         <BlazorWebView.RootComponents>

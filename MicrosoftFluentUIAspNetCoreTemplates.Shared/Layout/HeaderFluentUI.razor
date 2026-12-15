@@ -1,26 +1,42 @@
-﻿  <FluentLayoutItem Area="LayoutArea.Header">
-     
-  <FluentLayoutHamburger  Visible="true"/>
-         MicrosoftFluentUIAspNetCoreTemplates
+﻿<FluentLayoutItem Height="50px" Area="LayoutArea.Header" >
 
-         <FluentStack HorizontalAlignment="Microsoft.FluentUI.AspNetCore.Components.HorizontalAlignment.Right">
+    <FluentStack Height="40px" HorizontalAlignment="Microsoft.FluentUI.AspNetCore.Components.HorizontalAlignment.Left" VerticalAlignment="Microsoft.FluentUI.AspNetCore.Components.VerticalAlignment.Center">
+
+    <FluentLayoutHamburger Height="40px" Visible="true" />
+
+    <FluentImage Height="40px" Fit="ImageFit.Contain" Shape="ImageShape.Circular" Source="_content/MicrosoftFluentUIAspNetCoreTemplates.Shared/favicon.ico" AlternateText="Placeholder Image" />
+     <FluentText Weight="TextWeight.Bold" Size="TextSize.Size400">
+    FluentUIandMUD
+      </FluentText>
+    </FluentStack>
 
 
-<FluentTextInput Placeholder="Search"
-                 Spellcheck="false"
-                 ReadOnly="Running"
-                 @bind-Value=""
-                 ChangeAfterKeyPress="@([KeyPress.For(KeyCode.Enter)])"
-                 OnChangeAfterKeyPress="">
-    <StartTemplate>
-        <FluentIcon Value="@(new FluentUIIcons.Regular.Size16.Search())" Color="FluentUIColor.Primary" />
-    </StartTemplate>
-</FluentTextInput>
-   
-<AvatarFluentUI />
-<LightDarkThemesFluentUI  />
-    
 
-</FluentStack>
-   
-    </FluentLayoutItem>
+
+       <FluentStack Height="40px" HorizontalAlignment="Microsoft.FluentUI.AspNetCore.Components.HorizontalAlignment.Right">
+
+        <FluentTextInput Placeholder="Search" Spellcheck="false">
+                       
+            <StartTemplate>
+                <FluentIcon Value="@(new FluentUIIcons.Regular.Size16.Search())" Color="FluentUIColor.Primary" />
+            </StartTemplate>
+        </FluentTextInput>
+
+        <AvatarFluentUI />
+ 
+
+        <LightDarkThemesFluentUI />
+
+
+<FluentSelect  AutoFit="true" TOption="string"
+              TValue="string"
+             Appearance="@ListAppearance.Transparent"
+              Placeholder="Select a color">
+    <FluentOptionString Selected Value="EN" IconEnd="@(new FluentUIIcons.Regular.Size20.People())">EN   </FluentOptionString>
+    <FluentOptionString Value="Nepali">NP</FluentOptionString>
+</FluentSelect>
+
+
+
+    </FluentStack>
+</FluentLayoutItem>

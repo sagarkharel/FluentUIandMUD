@@ -1,0 +1,15 @@
+﻿<FluentLayoutItem Area="LayoutArea.Footer">
+    <div style="display: flex">
+        <FluentLink Href="https://www.fluentui-blazor.net" Target="LinkTarget.Blank" IconEnd="@(new FluentUIIcons.Regular.Size16.ArrowExit())">
+            Documentation and demos
+        </FluentLink>
+        <FluentSpacer />
+
+        <FluentText Block="true" Color="FluentUIColor.Primary">@DateTime.Now</FluentText>
+
+        <FluentSpacer />
+        <FluentLink Href="https://learn.microsoft.com/en-us/aspnet/core/blazor" Target="LinkTarget.Blank" IconEnd="@(new FluentUIIcons.Regular.Size16.ArrowExit())">
+            About Blazor
+        </FluentLink>
+    </div>
+</FluentLayoutItem>

@@ -1,6 +1,7 @@
 ﻿@page "/"
-@using MicrosoftFluentUIAspNetCoreTemplates.Shared.Services
-@inject IFormFactor FormFactor
+
+
+
 
 <PageTitle>Home</PageTitle>
 
@@ -11,13 +12,42 @@ Welcome to your new Fluent app running on <em>@factor</em> using <em>@platform</
 <MudProgressCircular Color="MudBlazorColor.Default" Indeterminate="true" />
 <MudProgressCircular Color="MudBlazorColor.Secondary" Indeterminate="true" />
 <MudButton Variant="Variant.Filled">Default</MudButton>
-<MudButton Variant="Variant.Filled" Color="MudBlazorColor.Primary">Primary</MudButton>
-<MudButton Variant="Variant.Filled" Color="MudBlazorColor.Secondary">Secondary</MudButton>
+<MudButton  Variant="Variant.Filled" Color="MudBlazorColor.Primary">Primary</MudButton>
+<MudButton accesskey="s" Variant="Variant.Filled" Color="MudBlazorColor.Secondary">Secondary</MudButton>
 <MudButton Variant="Variant.Filled" Disabled="true">Disabled</MudButton>
+
+<MudTextField T="string" Label="Outlined" Variant="Variant.Outlined"></MudTextField>
+
+
+
+<FluentStack HorizontalGap="20px">
+    <FluentTextInput id="outline-input" Appearance="@TextInputAppearance.Outline" Label="Outline" Placeholder="Outline"  />
+    <FluentTextInput id="underline-input" Appearance="@TextInputAppearance.Underline" Label="Underline" Placeholder="Underline"  />
+    <FluentTextInput @id="filled-lighter-input" Appearance="@TextInputAppearance.FilledLighter" Label="FilledLighter" Placeholder="FilledLighter"/>
+    <FluentTextInput @id="filled-darker-input" Appearance="@TextInputAppearance.FilledDarker" Label="FilledDarker" Placeholder="FilledDarker"  />
+</FluentStack>
+
+
+
+
+
+<FluentCounterBadge Count="2" Color="BadgeColor.Danger" >
+    <AnchorContent>
+        <FluentButton  aria-label="Inbox, 6 new messages">
+            Inbox
+        </FluentButton>
+    </AnchorContent>
+</FluentCounterBadge>
+
+
+
+<MudIcon Icon="@Icons.Material.Filled.Flag" Title="Favorite" />
 
 
 
 @code {
     private string factor => FormFactor.GetFormFactor();
     private string platform => FormFactor.GetPlatform();
+    
+      
 }
