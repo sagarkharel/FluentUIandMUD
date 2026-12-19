@@ -1,9 +1,126 @@
 ﻿<FluentLayoutItem Area="LayoutArea.Navigation" Style="background-color: var(--colorNeutralBackground4);">
-<FluentNav Id="main-menu" Width="260px">
-        <FluentNavItem accesskey="h" Href="/" Match="NavLinkMatch.All" IconRest="@(new FluentUIIcons.Regular.Size20.Home())" IconActive="@(new FluentUIIcons.Filled.Size20.Home())">
+    <FluentNav @ref="nav"
+               Id="main-menu"
+               Width="min(260px, 85vw)"
+               UseIcons="@UseIcons"
             
-            Home
-            <FluentText class="invisible" Size="TextSize.Size100" Block="true">
+               Density="@Density"
+               aria-label="Main navigation">
+    <FluentNavSectionHeader Title="Navigation" />
+        @*   UseSingleExpanded="@(!UseMultipleExpanded)" not working this and may not need as well *@
+
+
+    <FluentNavCategory Id="nav-category-master-setup" Title="Master Setup">
+        <FluentNavItem Id="nav-item-medicine-series-mapping" Href="/master-setup/medicine-series-mapping">Medicine Series Mapping</FluentNavItem>
+        <FluentNavItem Id="nav-item-doctor-setup" Href="/master-setup/doctor-setup">Doctor Setup</FluentNavItem>
+        <FluentNavItem Id="nav-item-insurance-mrp-setting" Href="/master-setup/insurance-mrp-setting">Insurance MRP Setting</FluentNavItem>
+        <FluentNavItem Id="nav-item-generic-medicine-mapping" Href="/master-setup/generic-medicine-mapping">Generic Medicine Mapping</FluentNavItem>
+        <FluentNavItem Id="nav-item-medicine-rate-setting" Href="/master-setup/medicine-rate-setting-cash-insurance">Medicine Rate Setting (Cash/Insurance)</FluentNavItem>
+    </FluentNavCategory>
+    <FluentDivider />
+    <FluentNavCategory Id="nav-category-store" Title="Store">
+        <FluentNavCategory Id="nav-category-store-master" Title="Store Master">
+            <FluentNavItem Id="nav-item-group-master" Href="/store/store-master/group-master">Group Master</FluentNavItem>
+            <FluentNavItem Id="nav-item-unit-master" Href="/store/store-master/unit-master">Unit Master</FluentNavItem>
+            <FluentNavItem Id="nav-item-item-master" Href="/store/store-master/item-master">Item Master</FluentNavItem>
+            <FluentNavItem Id="nav-item-department-master" Href="/store/store-master/department-master">Department Master</FluentNavItem>
+            <FluentNavItem Id="nav-item-composition-setup" Href="/store/store-master/composition-setup">Composition Setup</FluentNavItem>
+            <FluentNavItem Id="nav-item-generic-setup" Href="/store/store-master/generic-setup">Generic Setup</FluentNavItem>
+            <FluentNavItem Id="nav-item-manufacturer-setup" Href="/store/store-master/manufacturer-setup">Manufacturer Setup</FluentNavItem>
+            <FluentNavItem Id="nav-item-godown-setup" Href="/store/store-master/godown-setup">Godown Setup</FluentNavItem>
+        </FluentNavCategory>
+        <FluentNavCategory Id="nav-category-product-purchase" Title="Product Purchase">
+            <FluentNavItem Id="nav-item-purchase-entry" Href="/store/product-purchase/purchase-entry">Purchase Entry</FluentNavItem>
+            <FluentNavItem Id="nav-item-purchase-return" Href="/store/product-purchase/purchase-return">Purchase Return</FluentNavItem>
+            <FluentNavItem Id="nav-item-opening-entry" Href="/store/product-purchase/opening-entry">Opening Entry</FluentNavItem>
+            <FluentNavItem Id="nav-item-purchase-order" Href="/store/product-purchase/purchase-order">Purchase Order</FluentNavItem>
+            <FluentNavItem Id="nav-item-damage-entry" Href="/store/product-purchase/damage-entry">Damage Entry</FluentNavItem>
+            <FluentNavItem Id="nav-item-update-batch-or-expiry-stock" Href="/store/product-purchase/update-batch-or-expiry-stock">Update Batch or Expiry Stock</FluentNavItem>
+        </FluentNavCategory>
+        <FluentNavCategory Id="nav-category-store-report" Title="Report">
+            <FluentNavItem Id="nav-item-bill-wise-purchase-report" Href="/store/report/bill-wise-purchase-report">Bill Wise Purchase Report</FluentNavItem>
+            <FluentNavItem Id="nav-item-batch-wise-stock-report" Href="/store/report/batch-wise-stock-report">Batch Wise Stock Report</FluentNavItem>
+        </FluentNavCategory>
+        <FluentNavItem Id="nav-item-stock-transfer" Href="/store/stock-transfer">Stock Transfer</FluentNavItem>
+        <!-- <FluentNavItem Id="nav-item-view-transfer-request" Href="/store/view-transfer-request">View Transfer Request</FluentNavItem> -->
+        <FluentNavItem Id="nav-item-stock-requisition-form" Href="/store/stock-requisition-form">Stock Requisition Form</FluentNavItem>
+        <FluentNavItem Id="nav-item-stock-transfer-report" Href="/store/stock-transfer-report">Stock Transfer Report</FluentNavItem>
+        <FluentNavItem Id="nav-item-sale-medicine" Href="/store/sale-medicine">Sale Medicine</FluentNavItem>
+        <FluentNavItem Id="nav-item-sales-return" Href="/store/sales-return">Sales Return</FluentNavItem>
+        <FluentNavItem Id="nav-item-due-payment" Href="/store/due-payment">Due Payment</FluentNavItem>
+    </FluentNavCategory>
+    <FluentDivider />
+    <FluentNavCategory Id="nav-category-reports" Title="Reports">
+        <FluentNavItem Id="nav-item-sales-report" Href="/reports/sales-report">Sales Report</FluentNavItem>
+        <FluentNavItem Id="nav-item-expiry-report" Href="/reports/expiry-report">Expiry Report</FluentNavItem>
+        <FluentNavItem Id="nav-item-sales-report-generic-manufacturer" Href="/reports/sales-report-generic-manufacturer">Sales Report (Generic/Manufacturer)</FluentNavItem>
+        <FluentNavCategory Id="nav-category-sales-profit-loss-margin-report" Title="Sales Profit Loss Margin Report">
+            <FluentNavItem Id="nav-item-v1-normal-profit-margin" Href="/reports/sales-profit-loss-margin-report/v1-normal-profit-margin">V1 Normal Profit Margin</FluentNavItem>
+            <FluentNavItem Id="nav-item-v2-methods-profit-margin" Href="/reports/sales-profit-loss-margin-report/v2-methods-profit-margin">V2 Methods Profit Margin</FluentNavItem>
+        </FluentNavCategory>
+        <FluentNavItem Id="nav-item-item-ledger" Href="/reports/item-ledger">Item Ledger</FluentNavItem>
+        <FluentNavItem Id="nav-item-patient-profile" Href="/reports/patient-profile">Patient Profile</FluentNavItem>
+        <FluentNavItem Id="nav-item-stock-valuation" Href="/reports/stock-valuation">Stock Valuation</FluentNavItem>
+        <FluentNavItem Id="nav-item-narcotic-drug-sales-report" Href="/reports/narcotic-drug-sales-report">Narcotic Drug Sales Report</FluentNavItem>
+        <FluentNavItem Id="nav-item-current-stock" Href="/reports/current-stock">Current Stock</FluentNavItem>
+        <FluentNavItem Id="nav-item-current-stock-generic-manufacture-etc" Href="/reports/current-stock-generic-manufacture-etc">Current Stock (Generic/Manufacture Etc)</FluentNavItem>
+        <FluentNavItem Id="nav-item-instock-generic-manufacture-supplier-etc" Href="/reports/instock-generic-manufacture-supplier-etc">InStock (Generic/Manufacture/Supplier ETC)</FluentNavItem>
+        <FluentNavItem Id="nav-item-outstock-generic-manufacture-supplier-etc" Href="/reports/outstock-generic-manufacture-supplier-etc">OutStock (Generic/Manufacture/Supplier ETC)</FluentNavItem>
+        <FluentNavItem Id="nav-item-purchase-register" Href="/reports/purchase-register">Purchase Register</FluentNavItem>
+        <FluentNavItem Id="nav-item-date-wise-stock-report" Href="/reports/date-wise-stock-report">Date Wise Stock Report</FluentNavItem>
+        <FluentNavItem Id="nav-item-materialzed-view" Href="/reports/materialzed-view">Materialzed View</FluentNavItem>
+        <FluentNavItem Id="nav-item-audit-trial-report" Href="/reports/audit-trial-report">Audit Trial Report</FluentNavItem>
+        <FluentNavItem Id="nav-item-log-report" Href="/reports/log-report">Log Report</FluentNavItem>
+        <FluentNavItem Id="nav-item-bill-wise-sales-report" Href="/reports/bill-wise-sales-report">Bill Wise Sales Report</FluentNavItem>
+    </FluentNavCategory>
+    <FluentDivider />
+    <FluentNavCategory Id="nav-category-account" Title="Account">
+        <FluentNavItem Id="nav-item-create-ledger" Href="/account/create-ledger">Create Ledger</FluentNavItem>
+        <FluentNavItem Id="nav-item-voucher-posting" Href="/account/voucher-posting">Voucher Posting</FluentNavItem>
+        <FluentNavCategory Id="nav-category-account-reports" Title="Account Reports">
+            <FluentNavItem Id="nav-item-cash-book-report" Href="/account/reports/cash-book-report">Cash Book Report</FluentNavItem>
+            <FluentNavItem Id="nav-item-day-book-report" Href="/account/reports/day-book-report">Day Book Report</FluentNavItem>
+            <FluentNavItem Id="nav-item-party-ledger" Href="/account/reports/party-ledger">Party Ledger</FluentNavItem>
+            <FluentNavItem Id="nav-item-group-ledgdr-report" Href="/account/reports/group-ledgdr-report">Group Ledgdr Report</FluentNavItem>
+            <FluentNavItem Id="nav-item-voucher-wise-report" Href="/account/reports/voucher-wise-report">Voucher Wise Report</FluentNavItem>
+        </FluentNavCategory>
+        <FluentNavCategory Id="nav-category-final-reports" Title="Final Reports">
+            <FluentNavItem Id="nav-item-trial-balance" Href="/account/final-reports/trial-balance">Trial Balance</FluentNavItem>
+            <FluentNavItem Id="nav-item-balance-sheet" Href="/account/final-reports/balance-sheet">Balance Sheet</FluentNavItem>
+            <FluentNavItem Id="nav-item-profit-loss-account" Href="/account/final-reports/profit-loss-account">Profit/Loss Account</FluentNavItem>
+        </FluentNavCategory>
+        <FluentNavItem Id="nav-item-group-wise-ledger-shifting" Href="/account/group-wise-ledger-shifting">Group Wise Ledger Shifting</FluentNavItem>
+        <FluentNavItem Id="nav-item-closing-day-report" Href="/account/closing-day-report">Closing Day Report</FluentNavItem>
+    </FluentNavCategory>
+    <FluentDivider />
+    <FluentNavCategory Id="nav-category-utilities" Title="Utilities">
+        <FluentNavItem Id="nav-item-user-setup" Href="/utilities/user-setup">User Setup</FluentNavItem>
+        <FluentNavItem Id="nav-item-medicare-help" Href="/utilities/medicare-help">Medicare Help</FluentNavItem>
+        <FluentNavItem Id="nav-item-event-log-backup" Href="/utilities/event-log-backup">Event Log Backup</FluentNavItem>
+        <FluentNavItem Id="nav-item-change-password" Href="/utilities/change-password">Change Password</FluentNavItem>
+        <!-- <FluentNavItem Id="nav-item-update-database" Href="/utilities/update-database">Update Database</FluentNavItem> -->
+        <FluentNavItem Id="nav-item-hospital-setting" Href="/utilities/hospital-setting">Hospital Setting</FluentNavItem>
+        <FluentNavItem Id="nav-item-update-menus" Href="/utilities/update-menus" Tooltip="Legacy app reads/writes TBLMenuStructure. Blazor database integration is not configured.">Update Menus</FluentNavItem>
+        <FluentNavItem Id="nav-item-software-file-upload" Href="/utilities/software-file-upload">Software File Upload</FluentNavItem>
+        <FluentNavItem Id="nav-item-software-update" Href="/utilities/software-update">Software Update</FluentNavItem>
+        <FluentNavItem Id="nav-item-import-stock-excel" Href="/utilities/import-stock-excel">Import Stock (Excel)</FluentNavItem>
+        <FluentNavItem Id="nav-item-update-stock" Href="/utilities/update-stock">Update Stock</FluentNavItem>
+        <FluentNavItem Id="nav-item-backup-database" Href="/utilities/backup-database">Backup Database</FluentNavItem>
+        <FluentNavItem Id="nav-item-restore-database" Href="/utilities/restore-database">Restore Database</FluentNavItem>
+        <FluentNavItem Id="nav-item-change-printer-settings" Href="/utilities/change-printer-settings">Change Printer Settings</FluentNavItem>
+        <FluentNavItem Id="nav-item-local-settings" Href="/utilities/local-settings">Local Settings</FluentNavItem>
+        <FluentNavItem Id="nav-item-report-problem-or-send-feedback" Href="/utilities/report-problem-or-send-feedback">Report Problem Or Send Feedback</FluentNavItem>
+    </FluentNavCategory>
+    <FluentDivider />
+    <FluentNavCategory Id="nav-category-window" Title="Window">
+        <FluentNavItem Id="nav-item-cascade" Href="/window/cascade">Cascade</FluentNavItem>
+        <FluentNavItem Id="nav-item-tile-horizontal" Href="/window/tile-horizontal">Tile horizontal</FluentNavItem>
+        <FluentNavItem Id="nav-item-tile-verticle" Href="/window/tile-verticle">Tile Verticle</FluentNavItem>
+        <FluentNavItem Id="nav-item-arrange-icon" Href="/window/arrange-icon">Arrange Icon</FluentNavItem>
+        <FluentNavItem Id="nav-item-full-screen" Href="/window/full-screen">Full Screen</FluentNavItem>
+    </FluentNavCategory>
+</FluentNav>
+@*
            ALT + H
         </FluentText>
         </FluentNavItem>
@@ -76,6 +193,7 @@
 
 
 
+    *@
     </FluentLayoutItem>
 
 
