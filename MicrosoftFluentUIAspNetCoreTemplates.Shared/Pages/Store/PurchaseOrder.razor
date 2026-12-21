@@ -1,5 +1,53 @@
 @page "/store/product-purchase/purchase-order"
 
-<PageTitle>Purchase Order</PageTitle>
-<h1>Purchase Order</h1>
-<p>This is a placeholder page. The screen and backend integration have not been implemented.</p>
+<PageTitle>Purchase Orders</PageTitle>
+
+<FluentStack Orientation="Microsoft.FluentUI.AspNetCore.Components.Orientation.Vertical" VerticalGap="16">
+    <FluentStack Orientation="Microsoft.FluentUI.AspNetCore.Components.Orientation.Horizontal" HorizontalGap="12" VerticalAlignment="VerticalAlignment.Center" Wrap="true">
+        <FluentText Typo="Typography.H3">Purchase Orders</FluentText>
+        <FluentLink Href="/sales-report">Home</FluentLink>
+    </FluentStack>
+    <FluentMessageBar Intent="MessageBarIntent.Info">
+        Example orders are held in memory for this page. Connect the grid to the application order service to display live data.
+    </FluentMessageBar>
+
+    <FluentDataGrid Id="purchase-orders-grid"
+                    Items="@orders.AsQueryable()"
+                    Pagination="@pagination"
+                    TGridItem="PurchaseOrderRow">
+        <Microsoft.FluentUI.AspNetCore.Components.PropertyColumn Title="Order #" Property="@(order => order.OrderNumber)" Sortable="true" />
+        <Microsoft.FluentUI.AspNetCore.Components.PropertyColumn Title="Supplier" Property="@(order => order.Supplier)" Sortable="true" />
+        <Microsoft.FluentUI.AspNetCore.Components.PropertyColumn Title="Order Date" Property="@(order => order.OrderDate)" Sortable="true" />
+        <Microsoft.FluentUI.AspNetCore.Components.PropertyColumn Title="Status" Property="@(order => order.Status)" Sortable="true" />
+        <Microsoft.FluentUI.AspNetCore.Components.PropertyColumn Title="Total" Property="@(order => order.Total)" Sortable="true" />
+    </FluentDataGrid>
+
+    <FluentPaginator State="@pagination" />
+</FluentStack>
+
+@code {
+    private readonly PaginationState pagination = new() { ItemsPerPage = 5 };
+   
+    private readonly List<PurchaseOrderRow> orders =
+    [
+        new("PO-2026-001", "North Star Medical", new DateOnly(2026, 12, 1), "Pending", 1840.50m),
+        new("PO-2026-002", "Evergreen Supplies", new DateOnly(2026, 12, 3), "Approved", 2750.00m),
+        new("PO-2026-003", "Summit Healthcare", new DateOnly(2026, 12, 5), "Received", 925.75m),
+        new("PO-2026-004", "North Star Medical", new DateOnly(2026, 12, 7), "Pending", 1360.00m),
+        new("PO-2026-005", "Cedar Pharmacy Supply", new DateOnly(2026, 12, 9), "Approved", 4125.25m),
+        new("PO-2026-006", "Evergreen Supplies", new DateOnly(2026, 12, 10), "Received", 785.00m),
+        new("PO-2026-007", "Summit Healthcare", new DateOnly(2026, 12, 11), "Pending", 2190.40m),
+        new("PO-2026-008", "Cedar Pharmacy Supply", new DateOnly(2026, 12, 12), "Approved", 1685.90m),
+        new("PO-2026-009", "North Star Medical", new DateOnly(2026, 12, 14), "Received", 3290.00m),
+        new("PO-2026-010", "Evergreen Supplies", new DateOnly(2026, 12, 16), "Pending", 1145.60m),
+        new("PO-2026-011", "Summit Healthcare", new DateOnly(2026, 12, 18), "Approved", 2460.00m),
+        new("PO-2026-012", "Cedar Pharmacy Supply", new DateOnly(2026, 12, 19), "Pending", 1980.35m)
+    ];
+
+    private sealed record PurchaseOrderRow(
+        string OrderNumber,
+        string Supplier,
+        DateOnly OrderDate,
+        string Status,
+        decimal Total);
+}
