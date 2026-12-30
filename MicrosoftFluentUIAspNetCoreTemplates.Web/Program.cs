@@ -1,4 +1,6 @@
 using Microsoft.FluentUI.AspNetCore.Components;
+using MicrosoftFluentUIAspNetCoreTemplates.Shared;
+
 using MicrosoftFluentUIAspNetCoreTemplates.Shared.Services;
 using MicrosoftFluentUIAspNetCoreTemplates.Web.Components;
 using MicrosoftFluentUIAspNetCoreTemplates.Web.Services;
@@ -18,6 +20,11 @@ namespace MicrosoftFluentUIAspNetCoreTemplates
                 .AddInteractiveWebAssemblyComponents();
             builder.Services.AddFluentUIComponents();
             builder.Services.AddMudServices();
+            builder.Services.AddDataGridEntityFrameworkAdapter();
+            builder.Services.AddDataGridODataAdapter();
+            builder.Services.AddSignalR();
+          
+
 
             // Add device-specific services used by the MicrosoftFluentUIAspNetCoreTemplates.Shared project
             builder.Services.AddSingleton<IFormFactor, FormFactor>();

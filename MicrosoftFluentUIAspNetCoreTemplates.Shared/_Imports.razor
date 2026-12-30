@@ -16,22 +16,34 @@
 @using MudBlazorIcons = MudBlazor.Icons
 @using FluentUIColor = Microsoft.FluentUI.AspNetCore.Components.Color
 @using MudBlazorColor = MudBlazor.Color
+@using FluentUIOrientation = Microsoft.FluentUI.AspNetCore.Components.Orientation
+@using MudBlazorOrientation = MudBlazor.Orientation
+
+@using FluentUIComponents = Microsoft.FluentUI.AspNetCore.Components
+
+
 
 
 @using FluentUIEmojis = Microsoft.FluentUI.AspNetCore.Components.Emoji
 @* @using MudBlazorEmojis = MudBlazor.Emojis *@
 
 
-
+@inject IJSRuntime JS
 
 @using Microsoft.JSInterop
+
+
+@inherits LayoutComponentBase
+
+
+
 @using MicrosoftFluentUIAspNetCoreTemplates
 @using MicrosoftFluentUIAspNetCoreTemplates.Shared
 @using MicrosoftFluentUIAspNetCoreTemplates.Shared.Layout
 @* @inject IToastService ToastService *@
 @inject INotificationService NotificationService
 @inject IThemeService ThemeService
-@using Microsoft.FluentUI.AspNetCore.Components.Extensions
+
 @inject Microsoft.FluentUI.AspNetCore.Components.IDialogService DialogService
 
 

@@ -1,5 +1,205 @@
 @page "/utilities/user-setup"
 
 <PageTitle>User Setup</PageTitle>
-<h1>User Setup</h1>
-<p>This is a placeholder page. The screen and backend integration have not been implemented.</p>
+
+<FluentStack Orientation="FluentUIOrientation.Vertical" VerticalGap="12" Width="100%">
+    <!-- Top Header Bar -->
+    <FluentCard Appearance="CardAppearance.Filled" Width="100%">
+        <FluentStack Orientation="FluentUIOrientation.Horizontal"
+                     VerticalAlignment="VerticalAlignment.Center"
+                     HorizontalGap="8"
+                     Wrap="true"
+                     Width="100%">
+            <FluentButton Appearance="ButtonAppearance.Outline">Add New</FluentButton>
+            <FluentButton Appearance="ButtonAppearance.Outline">Delete</FluentButton>
+            <FluentSpacer />
+            <FluentText Size="TextSize.Size500" Weight="TextWeight.Bold" Color="FluentUIColor.Success">User Setup</FluentText>
+            <FluentSpacer />
+        </FluentStack>
+    </FluentCard>
+
+    <!-- Main Form and Grids -->
+    <FluentCard Appearance="CardAppearance.Outline" Width="100%">
+        <FluentGrid Spacing="3">
+            <!-- Top Row: User Name / Password / Contact | Full Name / Other Detail / Email | Back Date -->
+            <FluentGridItem xs="12" md="4">
+                <FluentStack Orientation="FluentUIOrientation.Vertical" VerticalGap="8" Width="100%">
+                    <FluentTextInput Label="User Name"
+                                     LabelPosition="LabelPosition.Before"
+                                     LabelWidth="120px"
+                                     Width="100%" />
+                    <FluentTextInput Label="Password"
+                                     LabelPosition="LabelPosition.Before"
+                                     LabelWidth="120px"
+                                     TextInputType="TextInputType.Password"
+                                     Width="100%" />
+                    <FluentTextInput Label="Retype Password"
+                                     LabelPosition="LabelPosition.Before"
+                                     LabelWidth="120px"
+                                     TextInputType="TextInputType.Password"
+                                     Width="100%" />
+                    <FluentTextInput Label="Contact.:"
+                                     LabelPosition="LabelPosition.Before"
+                                     LabelWidth="120px"
+                                     Width="100%" />
+                </FluentStack>
+            </FluentGridItem>
+
+            <FluentGridItem xs="12" md="5">
+                <FluentStack Orientation="FluentUIOrientation.Vertical" VerticalGap="8" Width="100%">
+                    <FluentTextInput Label="Full Name:"
+                                     LabelPosition="LabelPosition.Before"
+                                     LabelWidth="96px"
+                                     Width="100%" />
+                    <FluentTextArea Label="Other Detail"
+                                    LabelPosition="LabelPosition.Before"
+                                    LabelWidth="96px"
+                                    Resize="TextAreaResize.Vertical"
+                                    Width="100%" />
+                    <FluentTextInput Label="Email.:"
+                                     LabelPosition="LabelPosition.Before"
+                                     LabelWidth="96px"
+                                     TextInputType="TextInputType.Email"
+                                     Width="100%" />
+                </FluentStack>
+            </FluentGridItem>
+
+            <FluentGridItem xs="12" md="3">
+                <FluentTextInput Label="Back Date :"
+                                 LabelPosition="LabelPosition.Before"
+                                 LabelWidth="84px"
+                                 Width="160px" />
+            </FluentGridItem>
+
+            <!-- Lower Split: (Department/UserGroup + Bulk Buttons + Permissions Grid) | (User List + Search) -->
+            <FluentGridItem xs="12" md="9">
+                <FluentStack Orientation="FluentUIOrientation.Vertical" VerticalGap="12" Width="100%">
+                    <FluentGrid Spacing="2">
+                        <FluentGridItem xs="12" md="5">
+                            <FluentStack Orientation="FluentUIOrientation.Vertical" VerticalGap="8" Width="100%">
+                                <FluentSelect TValue="string"
+                                              TOption="string"
+                                              Label="Department"
+                                              LabelPosition="LabelPosition.Before"
+                                              LabelWidth="120px"
+                                              Width="100%">
+                                    <FluentOptionString Value="" Text="" />
+                                    <FluentOptionString Value="Administration" Text="Administration" />
+                                    <FluentOptionString Value="Pharmacy" Text="Pharmacy" />
+                                    <FluentOptionString Value="Store" Text="Store" />
+                                    <FluentOptionString Value="Accounts" Text="Accounts" />
+                                </FluentSelect>
+                                <FluentSelect TValue="string"
+                                              TOption="string"
+                                              Label="User Group"
+                                              LabelPosition="LabelPosition.Before"
+                                              LabelWidth="120px"
+                                              Width="100%">
+                                    <FluentOptionString Value="" Text="" />
+                                    <FluentOptionString Value="Admin" Text="Admin" />
+                                    <FluentOptionString Value="Pharmacist" Text="Pharmacist" />
+                                    <FluentOptionString Value="Store Keeper" Text="Store Keeper" />
+                                    <FluentOptionString Value="Accountant" Text="Accountant" />
+                                </FluentSelect>
+                            </FluentStack>
+                        </FluentGridItem>
+
+                        <FluentGridItem xs="12" md="7">
+                            <FluentGrid Spacing="1">
+                                <FluentGridItem xs="6" sm="3">
+                                    <FluentButton Appearance="ButtonAppearance.Default">Allow All</FluentButton>
+                                </FluentGridItem>
+                                <FluentGridItem xs="6" sm="3">
+                                    <FluentButton Appearance="ButtonAppearance.Default">Allow Add</FluentButton>
+                                </FluentGridItem>
+                                <FluentGridItem xs="6" sm="3">
+                                    <FluentButton Appearance="ButtonAppearance.Default">Allow Delete</FluentButton>
+                                </FluentGridItem>
+                                <FluentGridItem xs="6" sm="3">
+                                    <FluentButton Appearance="ButtonAppearance.Default">Deny All</FluentButton>
+                                </FluentGridItem>
+                                <FluentGridItem xs="6" sm="3">
+                                    <FluentButton Appearance="ButtonAppearance.Default">Allow Edit</FluentButton>
+                                </FluentGridItem>
+                                <FluentGridItem xs="6" sm="3">
+                                    <FluentButton Appearance="ButtonAppearance.Default">Allow Cancel</FluentButton>
+                                </FluentGridItem>
+                                <FluentGridItem xs="6" sm="3">
+                                    <FluentButton Appearance="ButtonAppearance.Default">Allow Print</FluentButton>
+                                </FluentGridItem>
+                                <FluentGridItem xs="6" sm="3">
+                                    <FluentButton Appearance="ButtonAppearance.Default">Allow Re-Print</FluentButton>
+                                </FluentGridItem>
+                            </FluentGrid>
+                        </FluentGridItem>
+                    </FluentGrid>
+
+                    <!-- Permissions Grid -->
+                    <FluentCard Appearance="CardAppearance.Outline" Width="100%">
+                        <FluentStack Orientation="FluentUIOrientation.Vertical" VerticalGap="4" Width="100%">
+                            <!-- Header -->
+                            <FluentPaginator State="@pagination" SummaryTemplate="@template" />
+
+                            <FluentDataGrid Items="@people" Pagination="@pagination" AutoFit="true" Style="width: 100%;>
+                                <Microsoft.FluentUI.AspNetCore.Components.PropertyColumn Property="@(p => p.PersonId)" Sortable="true" />
+                                <Microsoft.FluentUI.AspNetCore.Components.PropertyColumn Property="@(p => p.Name)" Sortable="true" />
+                                <Microsoft.FluentUI.AspNetCore.Components.PropertyColumn Property="@(p => p.BirthDate)" Format="yyyy-MM-dd" Sortable="true" />
+                            </FluentDataGrid>
+
+<FluentPaginator State="@pagination" />
+
+@code {
+    PaginationState pagination = new PaginationState() { ItemsPerPage = 2 };
+
+    record Person(int PersonId, string Name, DateOnly BirthDate);
+
+    IQueryable<Person> people = new[]
+    {
+        new Person(10895, "Jean Martin", new DateOnly(1985, 3, 16)),
+        new Person(10944, "António Langa", new DateOnly(1991, 12, 1)),
+        new Person(11203, "Julie Smith", new DateOnly(1958, 10, 10)),
+        new Person(11205, "Nur Sari", new DateOnly(1922, 4, 27)),
+        new Person(11898, "Jose Hernandez", new DateOnly(2011, 5, 3)),
+        new Person(12130, "Kenji Sato", new DateOnly(2004, 1, 9)),
+    }.AsQueryable();
+
+    private RenderFragment template = @<span />;
+}
+</FluentStack>
+</FluentCard>
+</FluentStack>
+</FluentGridItem>
+
+<!-- Right Sidebar: User List + Search -->
+<FluentGridItem xs="12" md="3">
+    <FluentStack Orientation="FluentUIOrientation.Vertical" VerticalGap="12" Width="100%">
+        <FluentCard Appearance="CardAppearance.Outline" Width="100%" Height="360px">
+            <FluentStack Orientation="FluentUIOrientation.Vertical" VerticalGap="4" Width="100%">
+                <FluentText Weight="TextWeight.Semibold">UserName</FluentText>
+                <FluentDivider />
+                <FluentListbox TValue="string" TOption="string" Width="100%">
+                    <FluentOptionString Value="admin" Text="admin" Selected="true" />
+                </FluentListbox>
+            </FluentStack>
+        </FluentCard>
+
+        <FluentTextInput Label="Search"
+                         LabelPosition="LabelPosition.Above"
+                         TextInputType="TextInputType.Search"
+                         Width="100%" />
+    </FluentStack>
+</FluentGridItem>
+</FluentGrid>
+</FluentCard>
+
+<!-- Bottom Footer Bar -->
+<FluentCard Appearance="CardAppearance.Filled" Width="100%">
+    <FluentStack Orientation="FluentUIOrientation.Horizontal"
+                 HorizontalAlignment="Microsoft.FluentUI.AspNetCore.Components.HorizontalAlignment.Center"
+                 HorizontalGap="8"
+                 Width="100%">
+        <FluentButton Appearance="ButtonAppearance.Primary">Save</FluentButton>
+        <FluentButton Appearance="ButtonAppearance.Outline">Exit</FluentButton>
+    </FluentStack>
+</FluentCard>
+</FluentStack>
